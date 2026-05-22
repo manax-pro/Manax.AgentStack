@@ -1,0 +1,145 @@
+name: KG protected baseline gate
+
+on:
+  pull_request:
+    paths:
+      - 'cmd/manax-agent-stack/**'
+      - 'internal/knowledgegraph/**'
+      - 'internal/people/**'
+      - 'internal/manaxui/**'
+      - 'config/**'
+      - 'Scripts/kg_baseline_gate_ci.sh'
+      - 'Scripts/kg_baseline_gate_ci.ps1'
+      - '.github/workflows/kg-protected-baseline-gate.yml'
+      - '.github/manax/**'
+  push:
+    branches:
+      - main
+      - master
+    paths:
+      - 'cmd/manax-agent-stack/**'
+      - 'internal/knowledgegraph/**'
+      - 'internal/people/**'
+      - 'internal/manaxui/**'
+      - 'config/**'
+      - 'Scripts/kg_baseline_gate_ci.sh'
+      - 'Scripts/kg_baseline_gate_ci.ps1'
+      - '.github/workflows/kg-protected-baseline-gate.yml'
+      - '.github/manax/**'
+  workflow_dispatch:
+    inputs:
+      enabled:
+        description: 'Run the protected-baseline gate. Use 1 to enable the gate for this manual run.'
+        required: false
+        default: '1'
+      config_path:
+        description: 'Stack config path used by kg-baseline-gate.'
+        required: false
+        default: 'config/manax-agent-stack-private.json'
+      baseline_id:
+        description: 'Protected baseline id. Empty selects the newest protected baseline.'
+        required: false
+        default: ''
+      override_file:
+        description: 'Accepted-drift override JSON path.'
+        required: false
+        default: '.github/manax/kg-baseline-gate.override.json'
+      fail_changed_evidence:
+        description: 'Use 1 to treat changed_evidence as a CI blocker.'
+        required: false
+        default: '0'
+      sarif_upload_enabled:
+        description: 'Use 1 to upload the SARIF report to GitHub code scanning.'
+        required: false
+        default: '1'
+      webui_base_url:
+        description: 'Public Manax WebUI base URL used for PR evidence-drilldown links.'
+        required: false
+        default: ''
+      retention_days:
+        description: 'Artifact retention in days.'
+        required: false
+        default: '30'
+
+permissions:
+  actions: read
+  contents: read
+  security-events: write
+
+defaults:
+  run:
+    shell: bash
+
+concurrency:
+  group: kg-protected-baseline-gate-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  kg-protected-baseline-gate:
+    name: KG protected baseline gate
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      MANAX_KG_BASELINE_GATE_ENABLED: ${{ inputs.enabled || vars.MANAX_KG_BASELINE_GATE_ENABLED || '0' }}
+      MANAX_KG_BASELINE_CONFIG: ${{ inputs.config_path || vars.MANAX_KG_BASELINE_CONFIG || 'config/manax-agent-stack-private.json' }}
+      MANAX_KG_BASELINE_ID: ${{ inputs.baseline_id || vars.MANAX_KG_BASELINE_ID || '' }}
+      MANAX_KG_BASELINE_OVERRIDE_FILE: ${{ inputs.override_file || vars.MANAX_KG_BASELINE_OVERRIDE_FILE || '.github/manax/kg-baseline-gate.override.json' }}
+      MANAX_KG_BASELINE_FAIL_CHANGED_EVIDENCE: ${{ inputs.fail_changed_evidence || vars.MANAX_KG_BASELINE_FAIL_CHANGED_EVIDENCE || '0' }}
+      MANAX_KG_BASELINE_SARIF_UPLOAD_ENABLED: ${{ inputs.sarif_upload_enabled || vars.MANAX_KG_BASELINE_SARIF_UPLOAD_ENABLED || '1' }}
+      MANAX_KG_BASELINE_WEBUI_URL: ${{ inputs.webui_base_url || vars.MANAX_KG_BASELINE_WEBUI_URL || '' }}
+      MANAX_KG_BASELINE_ARTIFACT_RETENTION_DAYS: ${{ inputs.retention_days || vars.MANAX_KG_BASELINE_ARTIFACT_RETENTION_DAYS || '30' }}
+      MANAX_KG_BASELINE_REPORT_DIR: artifacts/kg-baseline-gate
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Go
+        uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+          cache: true
+
+      - name: Run Go regression suite
+        run: go test -timeout 120s ./...
+
+      - name: Explain disabled protected-baseline gate
+        if: ${{ env.MANAX_KG_BASELINE_GATE_ENABLED != '1' }}
+        run: |
+          mkdir -p "${MANAX_KG_BASELINE_REPORT_DIR}"
+          cat > "${MANAX_KG_BASELINE_REPORT_DIR}/kg-baseline-gate.summary.md" <<'SUMMARY'
+          # KG protected baseline gate
+
+          The gate was not executed because `MANAX_KG_BASELINE_GATE_ENABLED` is not `1`.
+          Configure the repository variable or use the workflow_dispatch `enabled=1` input after adding a private stack config, people workspace, graph workspace, and a protected KG replay baseline.
+          SUMMARY
+
+      - name: Run KG protected baseline gate
+        if: ${{ env.MANAX_KG_BASELINE_GATE_ENABLED == '1' }}
+        run: Scripts/kg_baseline_gate_ci.sh
+
+      - name: Upload KG baseline gate SARIF to code scanning
+        if: ${{ always() && env.MANAX_KG_BASELINE_GATE_ENABLED == '1' && env.MANAX_KG_BASELINE_SARIF_UPLOAD_ENABLED == '1' && hashFiles('artifacts/kg-baseline-gate/kg-baseline-gate.sarif') != '' }}
+        continue-on-error: true
+        uses: github/codeql-action/upload-sarif@v4
+        with:
+          sarif_file: artifacts/kg-baseline-gate/kg-baseline-gate.sarif
+          category: manax-kg-protected-baseline-gate
+
+      - name: Upload KG baseline gate artifacts
+        if: ${{ always() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: kg-baseline-gate-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            artifacts/kg-baseline-gate/kg-baseline-gate.json
+            artifacts/kg-baseline-gate/kg-baseline-gate.jsonl
+            artifacts/kg-baseline-gate/kg-baseline-gate.csv
+            artifacts/kg-baseline-gate/kg-baseline-gate.sarif
+            artifacts/kg-baseline-gate/kg-baseline-gate.github-annotations.txt
+            artifacts/kg-baseline-gate/kg-baseline-gate.override-template.json
+            artifacts/kg-baseline-gate/kg-baseline-gate.override-review.json
+            artifacts/kg-baseline-gate/kg-baseline-gate.reviewed-override.json
+            artifacts/kg-baseline-gate/kg-baseline-gate.summary.md
+            .github/manax/kg-baseline-gate.override.json
+          if-no-files-found: warn
+          retention-days: ${{ env.MANAX_KG_BASELINE_ARTIFACT_RETENTION_DAYS }}

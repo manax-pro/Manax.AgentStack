@@ -1,0 +1,1169 @@
+{
+  "security": {
+    "domain": "agent.manax.pro",
+    "serviceUser": "manax_agent",
+    "consentRequired": true
+  },
+  "runtime": {
+    "siteRoot": "/home/manax_agent/htdocs/agent.manax.pro",
+    "runtimeRoot": "/home/manax_agent/htdocs/agent.manax.pro/runtime",
+    "hermesHome": "/home/manax_agent/.hermes",
+    "workspaceDir": "/home/manax_agent/workspace",
+    "logDir": "/home/manax_agent/htdocs/agent.manax.pro/runtime/logs",
+    "envFile": "/home/manax_agent/htdocs/agent.manax.pro/.env"
+  },
+  "webUI": {
+    "host": "127.0.0.1",
+    "port": 8787,
+    "passwordEnv": "MANAX_WEBUI_PASSWORD"
+  },
+  "audit": {
+    "enabled": true,
+    "upstreamHost": "127.0.0.1",
+    "upstreamPort": 18787,
+    "logFile": "/home/manax_agent/htdocs/agent.manax.pro/runtime/logs/audit-events.jsonl",
+    "logToConsole": true,
+    "captureRequestBodies": true,
+    "captureResponseBodies": false,
+    "redactSecrets": true,
+    "analysisEnabled": true,
+    "maxBodyBytes": 65536,
+    "maxLogFileBytes": 52428800,
+    "maxLogBackups": 5
+  },
+  "interactionMemory": {
+    "enabled": true,
+    "profileFile": "/home/manax_agent/htdocs/agent.manax.pro/runtime/logs/interaction-profile.json",
+    "captureTextPreview": true,
+    "maxObservations": 200,
+    "minConfidence": 0.15,
+    "logProfileUpdates": true
+  },
+  "auth": {
+    "enabled": true,
+    "username": "manax",
+    "headerName": "X-Api-Key",
+    "apiKeyHashes": null,
+    "apiKeysEnv": "MANAX_API_KEYS",
+    "apiKeysFileEnv": "MANAX_API_KEYS_FILE",
+    "cookieName": "manax_session",
+    "sessionTtlHours": 336,
+    "loginPath": "/manax/sign-in",
+    "logsPath": "/manax/logs",
+    "maxLogEvents": 500,
+    "loginRateLimitWindowSeconds": 300,
+    "loginRateLimitMaxFailures": 8,
+    "requireSameOriginUnsafeMethods": true,
+    "stripApiKeyHeader": true
+  },
+  "assistant": {
+    "enabled": true,
+    "workspaceFile": "/home/manax_agent/htdocs/agent.manax.pro/runtime/logs/assistant-workspace.json",
+    "maxItems": 1000
+  },
+  "ticketing": {
+    "enabled": true,
+    "workspaceFile": "/home/manax_agent/htdocs/agent.manax.pro/runtime/logs/ticketing-workspace.json",
+    "maxItems": 1000
+  },
+  "forecasting": {
+    "enabled": true,
+    "stateFile": "/home/manax_agent/htdocs/agent.manax.pro/runtime/logs/forecasting-source-state.json",
+    "presetsFile": "/home/manax_agent/htdocs/agent.manax.pro/runtime/logs/forecasting-watch-presets.json",
+    "refreshIntervalSeconds": 900,
+    "httpTimeoutSeconds": 10,
+    "maxObservations": 2000,
+    "openMeteoApiKeyEnv": "OPEN_METEO_API_KEY",
+    "coinGeckoDemoApiKeyEnv": "COINGECKO_DEMO_API_KEY",
+    "coinGeckoProApiKeyEnv": "COINGECKO_PRO_API_KEY",
+    "githubTokenEnv": "GITHUB_TOKEN",
+    "openWeatherApiKeyEnv": "OPENWEATHER_API_KEY",
+    "alphaVantageApiKeyEnv": "ALPHA_VANTAGE_API_KEY",
+    "finnhubApiKeyEnv": "FINNHUB_API_KEY",
+    "entityAliasesFile": "/home/manax_agent/htdocs/agent.manax.pro/runtime/logs/forecasting-entity-aliases.json",
+    "structuredFeedAllowedHosts": null,
+    "allowPrivateStructuredFeedHosts": false,
+    "calibration": {
+      "enabled": false,
+      "file": "/home/manax_agent/htdocs/agent.manax.pro/runtime/logs/forecasting-calibration.json",
+      "outcomesFile": "/home/manax_agent/htdocs/agent.manax.pro/runtime/logs/forecasting-outcomes.json",
+      "autoBuildFromOutcomes": true,
+      "minSamples": 20,
+      "outcomeMinSamples": 20
+    },
+    "sourcePolicies": [
+      {
+        "source": "alphavantage_market",
+        "minIntervalSeconds": 12,
+        "maxAttempts": 3,
+        "baseBackoffMillis": 1000,
+        "maxBackoffSeconds": 300
+      },
+      {
+        "source": "arxiv_research",
+        "minIntervalSeconds": 3,
+        "maxAttempts": 3,
+        "baseBackoffMillis": 750,
+        "maxBackoffSeconds": 120
+      },
+      {
+        "source": "binance_crypto",
+        "minIntervalSeconds": 1,
+        "maxAttempts": 3,
+        "baseBackoffMillis": 250,
+        "maxBackoffSeconds": 60
+      },
+      {
+        "source": "binance_futures",
+        "minIntervalSeconds": 1,
+        "maxAttempts": 3,
+        "baseBackoffMillis": 500,
+        "maxBackoffSeconds": 120
+      },
+      {
+        "source": "bitfinex_crypto",
+        "minIntervalSeconds": 2,
+        "maxAttempts": 3,
+        "baseBackoffMillis": 500,
+        "maxBackoffSeconds": 120
+      },
+      {
+        "source": "bitstamp_crypto",
+        "minIntervalSeconds": 1,
+        "maxAttempts": 3,
+        "baseBackoffMillis": 500,
+        "maxBackoffSeconds": 120
+      },
+      {
+        "source": "bls_labor",
+        "minIntervalSeconds": 2,
+        "maxAttempts": 3,
+        "baseBackoffMillis": 500,
+        "maxBackoffSeconds": 180
+      },
+      {
+        "source": "bybit_crypto",
+        "minIntervalSeconds": 1,
+        "maxAttempts": 3,
+        "baseBackoffMillis": 500,
+        "maxBackoffSeconds": 120
+      },
+      {
+        "source": "bybit_derivatives",
+        "minIntervalSeconds": 1,
+        "maxAttempts": 3,
+        "baseBackoffMillis": 500,
+        "maxBackoffSeconds": 120
+      },
+      {
+        "source": "coinbase_crypto",
+        "minIntervalSeconds": 1,
+        "maxAttempts": 3,
+        "baseBackoffMillis": 250,
+        "maxBackoffSeconds": 60
+      },
+      {
+        "source": "coincap_crypto",
+        "minIntervalSeconds": 2,
+        "maxAttempts": 3,
+        "baseBackoffMillis": 500,
+        "maxBackoffSeconds": 120
+      },
+      {
+        "source": "coinlore_crypto",
+        "minIntervalSeconds": 1,
+        "maxAttempts": 3,
+        "baseBackoffMillis": 500,
+        "maxBackoffSeconds": 120
+      },
+      {
+        "source": "coinmarketcap_crypto",
+        "minIntervalSeconds": 2,
+        "maxAttempts": 3,
+        "baseBackoffMillis": 750,
+        "maxBackoffSeconds": 180
+      },
+      {
+        "source": "coinpaprika_crypto",
+        "minIntervalSeconds": 1,
+        "maxAttempts": 3,
+        "baseBackoffMillis": 500,
+        "maxBackoffSeconds": 120
+      },
+      {
+        "source": "crypto",
+        "minIntervalSeconds": 2,
+        "maxAttempts": 3,
+        "baseBackoffMillis": 500,
+        "maxBackoffSeconds": 60
+      },
+      {
+        "source": "cryptocompare_crypto",
+        "minIntervalSeconds": 2,
+        "maxAttempts": 3,
+        "baseBackoffMillis": 750,
+        "maxBackoffSeconds": 180
+      },
+      {
+        "source": "defillama_crypto",
+        "minIntervalSeconds": 1,
+        "maxAttempts": 3,
+        "baseBackoffMillis": 500,
+        "maxBackoffSeconds": 120
+      },
+      {
+        "source": "defillama_stablecoin",
+        "minIntervalSeconds": 1,
+        "maxAttempts": 3,
+        "baseBackoffMillis": 500,
+        "maxBackoffSeconds": 120
+      },
+      {
+        "source": "defillama_tvl",
+        "minIntervalSeconds": 1,
+        "maxAttempts": 3,
+        "baseBackoffMillis": 500,
+        "maxBackoffSeconds": 120
+      },
+      {
+        "source": "finnhub_market",
+        "minIntervalSeconds": 2,
+        "maxAttempts": 3,
+        "baseBackoffMillis": 750,
+        "maxBackoffSeconds": 180
+      },
+      {
+        "source": "frankfurter_fx",
+        "minIntervalSeconds": 2,
+        "maxAttempts": 3,
+        "baseBackoffMillis": 500,
+        "maxBackoffSeconds": 120
+      },
+      {
+        "source": "fred_economic",
+        "minIntervalSeconds": 2,
+        "maxAttempts": 3,
+        "baseBackoffMillis": 500,
+        "maxBackoffSeconds": 180
+      },
+      {
+        "source": "gateio_crypto",
+        "minIntervalSeconds": 2,
+        "maxAttempts": 3,
+        "baseBackoffMillis": 500,
+        "maxBackoffSeconds": 120
+      },
+      {
+        "source": "gdelt_news",
+        "minIntervalSeconds": 2,
+        "maxAttempts": 3,
+        "baseBackoffMillis": 750,
+        "maxBackoffSeconds": 120
+      },
+      {
+        "source": "github_release",
+        "minIntervalSeconds": 1,
+        "maxAttempts": 3,
+        "baseBackoffMillis": 500,
+        "maxBackoffSeconds": 120
+      },
+      {
+        "source": "kraken_crypto",
+        "minIntervalSeconds": 2,
+        "maxAttempts": 3,
+        "baseBackoffMillis": 500,
+        "maxBackoffSeconds": 120
+      },
+      {
+        "source": "kucoin_crypto",
+        "minIntervalSeconds": 2,
+        "maxAttempts": 3,
+        "baseBackoffMillis": 500,
+        "maxBackoffSeconds": 120
+      },
+      {
+        "source": "mexc_crypto",
+        "minIntervalSeconds": 2,
+        "maxAttempts": 3,
+        "baseBackoffMillis": 500,
+        "maxBackoffSeconds": 120
+      },
+      {
+        "source": "nvd_cve",
+        "minIntervalSeconds": 6,
+        "maxAttempts": 3,
+        "baseBackoffMillis": 1000,
+        "maxBackoffSeconds": 180
+      },
+      {
+        "source": "nws_alerts",
+        "minIntervalSeconds": 2,
+        "maxAttempts": 3,
+        "baseBackoffMillis": 500,
+        "maxBackoffSeconds": 120
+      },
+      {
+        "source": "okx_crypto",
+        "minIntervalSeconds": 1,
+        "maxAttempts": 3,
+        "baseBackoffMillis": 500,
+        "maxBackoffSeconds": 120
+      },
+      {
+        "source": "okx_derivatives",
+        "minIntervalSeconds": 1,
+        "maxAttempts": 3,
+        "baseBackoffMillis": 500,
+        "maxBackoffSeconds": 120
+      },
+      {
+        "source": "openweather_alerts",
+        "minIntervalSeconds": 2,
+        "maxAttempts": 3,
+        "baseBackoffMillis": 500,
+        "maxBackoffSeconds": 120
+      },
+      {
+        "source": "reliefweb_reports",
+        "minIntervalSeconds": 2,
+        "maxAttempts": 3,
+        "baseBackoffMillis": 500,
+        "maxBackoffSeconds": 120
+      },
+      {
+        "source": "structured_feed",
+        "minIntervalSeconds": 2,
+        "maxAttempts": 3,
+        "baseBackoffMillis": 750,
+        "maxBackoffSeconds": 180
+      },
+      {
+        "source": "usgs_earthquake",
+        "minIntervalSeconds": 2,
+        "maxAttempts": 3,
+        "baseBackoffMillis": 500,
+        "maxBackoffSeconds": 120
+      },
+      {
+        "source": "weather",
+        "minIntervalSeconds": 1,
+        "maxAttempts": 3,
+        "baseBackoffMillis": 250,
+        "maxBackoffSeconds": 30
+      },
+      {
+        "source": "worldbank_indicator",
+        "minIntervalSeconds": 2,
+        "maxAttempts": 3,
+        "baseBackoffMillis": 500,
+        "maxBackoffSeconds": 120
+      },
+      {
+        "source": "binance_depth",
+        "minIntervalSeconds": 2,
+        "maxAttempts": 3,
+        "baseBackoffMillis": 500,
+        "maxBackoffSeconds": 120
+      },
+      {
+        "source": "binance_klines",
+        "minIntervalSeconds": 2,
+        "maxAttempts": 3,
+        "baseBackoffMillis": 500,
+        "maxBackoffSeconds": 120
+      },
+      {
+        "source": "kraken_ohlc",
+        "minIntervalSeconds": 2,
+        "maxAttempts": 3,
+        "baseBackoffMillis": 500,
+        "maxBackoffSeconds": 120
+      },
+      {
+        "source": "okx_candles",
+        "minIntervalSeconds": 2,
+        "maxAttempts": 3,
+        "baseBackoffMillis": 500,
+        "maxBackoffSeconds": 120
+      },
+      {
+        "source": "coingecko_market_chart",
+        "minIntervalSeconds": 3,
+        "maxAttempts": 3,
+        "baseBackoffMillis": 750,
+        "maxBackoffSeconds": 180
+      },
+      {
+        "source": "mempool_bitcoin",
+        "minIntervalSeconds": 10,
+        "maxAttempts": 3,
+        "baseBackoffMillis": 750,
+        "maxBackoffSeconds": 180
+      },
+      {
+        "source": "etherscan_gas",
+        "minIntervalSeconds": 1,
+        "maxAttempts": 3,
+        "baseBackoffMillis": 500,
+        "maxBackoffSeconds": 120
+      }
+    ],
+    "credentialPools": [
+      {
+        "source": "alphavantage_market",
+        "envNames": [
+          "ALPHA_VANTAGE_API_KEY",
+          "ALPHA_VANTAGE_API_KEY_2",
+          "ALPHA_VANTAGE_API_KEY_3"
+        ],
+        "listEnvName": "ALPHA_VANTAGE_API_KEYS",
+        "fileEnvName": "ALPHA_VANTAGE_API_KEYS_FILE",
+        "minuteQuota": 5,
+        "hourQuota": 0,
+        "dayQuota": 25,
+        "monthQuota": 0
+      },
+      {
+        "source": "bls_labor",
+        "envNames": [
+          "BLS_API_KEY",
+          "BLS_API_KEY_2",
+          "BLS_API_KEY_3"
+        ],
+        "listEnvName": "BLS_API_KEYS",
+        "fileEnvName": "BLS_API_KEYS_FILE",
+        "minuteQuota": 0,
+        "hourQuota": 0,
+        "dayQuota": 500,
+        "monthQuota": 0
+      },
+      {
+        "source": "coingecko_demo",
+        "envNames": [
+          "COINGECKO_DEMO_API_KEY",
+          "COINGECKO_DEMO_API_KEY_2",
+          "COINGECKO_DEMO_API_KEY_3"
+        ],
+        "listEnvName": "COINGECKO_DEMO_API_KEYS",
+        "fileEnvName": "COINGECKO_DEMO_API_KEYS_FILE",
+        "minuteQuota": 30,
+        "hourQuota": 0,
+        "dayQuota": 0,
+        "monthQuota": 10000
+      },
+      {
+        "source": "coingecko_pro",
+        "envNames": [
+          "COINGECKO_PRO_API_KEY",
+          "COINGECKO_PRO_API_KEY_2"
+        ],
+        "listEnvName": "COINGECKO_PRO_API_KEYS",
+        "fileEnvName": "COINGECKO_PRO_API_KEYS_FILE",
+        "minuteQuota": 0,
+        "hourQuota": 0,
+        "dayQuota": 0,
+        "monthQuota": 0
+      },
+      {
+        "source": "coinmarketcap_crypto",
+        "envNames": [
+          "COINMARKETCAP_API_KEY",
+          "COINMARKETCAP_API_KEY_2",
+          "COINMARKETCAP_API_KEY_3"
+        ],
+        "listEnvName": "COINMARKETCAP_API_KEYS",
+        "fileEnvName": "COINMARKETCAP_API_KEYS_FILE",
+        "minuteQuota": 30,
+        "hourQuota": 0,
+        "dayQuota": 0,
+        "monthQuota": 10000
+      },
+      {
+        "source": "cryptocompare_crypto",
+        "envNames": [
+          "CRYPTOCOMPARE_API_KEY",
+          "CRYPTOCOMPARE_API_KEY_2",
+          "CRYPTOCOMPARE_API_KEY_3"
+        ],
+        "listEnvName": "CRYPTOCOMPARE_API_KEYS",
+        "fileEnvName": "CRYPTOCOMPARE_API_KEYS_FILE",
+        "minuteQuota": 50,
+        "hourQuota": 0,
+        "dayQuota": 0,
+        "monthQuota": 100000
+      },
+      {
+        "source": "finnhub_market",
+        "envNames": [
+          "FINNHUB_API_KEY",
+          "FINNHUB_API_KEY_2",
+          "FINNHUB_API_KEY_3"
+        ],
+        "listEnvName": "FINNHUB_API_KEYS",
+        "fileEnvName": "FINNHUB_API_KEYS_FILE",
+        "minuteQuota": 0,
+        "hourQuota": 0,
+        "dayQuota": 0,
+        "monthQuota": 0
+      },
+      {
+        "source": "fred_economic",
+        "envNames": [
+          "FRED_API_KEY",
+          "FRED_API_KEY_2",
+          "FRED_API_KEY_3"
+        ],
+        "listEnvName": "FRED_API_KEYS",
+        "fileEnvName": "FRED_API_KEYS_FILE",
+        "minuteQuota": 0,
+        "hourQuota": 0,
+        "dayQuota": 0,
+        "monthQuota": 0
+      },
+      {
+        "source": "github_release",
+        "envNames": [
+          "GITHUB_TOKEN",
+          "GITHUB_TOKEN_2",
+          "GITHUB_TOKEN_3"
+        ],
+        "listEnvName": "GITHUB_TOKENS",
+        "fileEnvName": "GITHUB_TOKENS_FILE",
+        "minuteQuota": 0,
+        "hourQuota": 5000,
+        "dayQuota": 0,
+        "monthQuota": 0
+      },
+      {
+        "source": "nvd_cve",
+        "envNames": [
+          "NVD_API_KEY",
+          "NVD_API_KEY_2",
+          "NVD_API_KEY_3"
+        ],
+        "listEnvName": "NVD_API_KEYS",
+        "fileEnvName": "NVD_API_KEYS_FILE",
+        "minuteQuota": 50,
+        "hourQuota": 0,
+        "dayQuota": 0,
+        "monthQuota": 0
+      },
+      {
+        "source": "open_meteo_customer",
+        "envNames": [
+          "OPEN_METEO_API_KEY",
+          "OPEN_METEO_API_KEY_2",
+          "OPEN_METEO_API_KEY_3"
+        ],
+        "listEnvName": "",
+        "fileEnvName": "",
+        "minuteQuota": 0,
+        "hourQuota": 0,
+        "dayQuota": 0,
+        "monthQuota": 0
+      },
+      {
+        "source": "openweather_alerts",
+        "envNames": [
+          "OPENWEATHER_API_KEY",
+          "OPENWEATHER_API_KEY_2",
+          "OPENWEATHER_API_KEY_3"
+        ],
+        "listEnvName": "OPENWEATHER_API_KEYS",
+        "fileEnvName": "OPENWEATHER_API_KEYS_FILE",
+        "minuteQuota": 0,
+        "hourQuota": 0,
+        "dayQuota": 0,
+        "monthQuota": 0
+      },
+      {
+        "source": "etherscan_gas",
+        "envNames": [
+          "ETHERSCAN_API_KEY",
+          "ETHERSCAN_API_KEY_2",
+          "ETHERSCAN_API_KEY_3"
+        ],
+        "listEnvName": "ETHERSCAN_API_KEYS",
+        "fileEnvName": "ETHERSCAN_API_KEYS_FILE",
+        "minuteQuota": 5,
+        "hourQuota": 0,
+        "dayQuota": 100000,
+        "monthQuota": 0
+      }
+    ],
+    "weatherLocations": [
+      {
+        "id": "chisinau-md",
+        "name": "Chisinau, Moldova",
+        "latitude": 47.0105,
+        "longitude": 28.8638,
+        "timezone": "UTC"
+      }
+    ],
+    "weatherAlertLocations": [],
+    "cryptoAssets": [
+      {
+        "id": "bitcoin",
+        "symbol": "BTC",
+        "vsCurrency": "usd"
+      },
+      {
+        "id": "ethereum",
+        "symbol": "ETH",
+        "vsCurrency": "usd"
+      }
+    ],
+    "coinCapCryptoAssets": [],
+    "marketSymbols": [],
+    "finnhubMarketSymbols": [],
+    "currencyPairs": [],
+    "githubRepositories": [
+      {
+        "owner": "golang",
+        "name": "go"
+      },
+      {
+        "owner": "microsoft",
+        "name": "TypeScript"
+      }
+    ],
+    "gdeltQueries": [
+      {
+        "name": "conflict escalation",
+        "query": "war OR missile OR escalation OR border conflict",
+        "horizon": "72h",
+        "maxRecords": 20
+      },
+      {
+        "name": "government crisis",
+        "query": "government crisis OR no confidence vote OR coalition collapse",
+        "horizon": "7d",
+        "maxRecords": 20
+      },
+      {
+        "name": "technology release",
+        "query": "software release OR AI model release OR developer preview",
+        "horizon": "7d",
+        "maxRecords": 20
+      }
+    ],
+    "structuredFeeds": [],
+    "entityAliases": [
+      {
+        "canonical": "Chisinau, Moldova",
+        "aliases": [
+          "chisinau-md",
+          "Chișinău",
+          "Chisinau"
+        ],
+        "tags": [
+          "moldova",
+          "local_weather"
+        ]
+      },
+      {
+        "canonical": "technology release",
+        "aliases": [
+          "software release",
+          "AI model release",
+          "developer preview"
+        ],
+        "tags": [
+          "technology"
+        ]
+      }
+    ],
+    "blsApiKeyEnv": "BLS_API_KEY",
+    "fredApiKeyEnv": "FRED_API_KEY",
+    "nvdApiKeyEnv": "NVD_API_KEY",
+    "usgsEarthquakeFeeds": [
+      {
+        "name": "M4.5+ global earthquakes",
+        "feedPath": "/earthquakes/feed/v1.0/summary/4.5_day.geojson",
+        "minMagnitude": 4.5,
+        "horizon": "24h",
+        "maxItems": 20
+      }
+    ],
+    "nwsAlertRegions": [],
+    "worldBankIndicators": [
+      {
+        "country": "US",
+        "indicator": "NY.GDP.MKTP.KD.ZG",
+        "name": "US GDP growth",
+        "horizon": "1y"
+      }
+    ],
+    "blsSeries": [],
+    "fredSeries": [],
+    "nvdQueries": [
+      {
+        "name": "OpenSSL CVEs",
+        "keyword": "OpenSSL",
+        "cvssMin": 7,
+        "horizon": "7d",
+        "maxResults": 20
+      }
+    ],
+    "reliefWebQueries": [
+      {
+        "name": "humanitarian conflict reports",
+        "query": "conflict displacement humanitarian",
+        "country": "",
+        "horizon": "72h",
+        "limit": 20
+      }
+    ],
+    "arxivQueries": [
+      {
+        "name": "LLM agents research",
+        "searchQuery": "all:\"LLM agents\"",
+        "horizon": "7d",
+        "maxResults": 10
+      }
+    ],
+    "cryptoCompareApiKeyEnv": "CRYPTOCOMPARE_API_KEY",
+    "binanceCryptoSymbols": [
+      {
+        "symbol": "BTCUSDT",
+        "name": "Bitcoin/USDT",
+        "horizon": "24h"
+      },
+      {
+        "symbol": "ETHUSDT",
+        "name": "Ethereum/USDT",
+        "horizon": "24h"
+      }
+    ],
+    "coinbaseCryptoProducts": [
+      {
+        "symbol": "BTC-USD",
+        "name": "Bitcoin/USD",
+        "horizon": "24h"
+      },
+      {
+        "symbol": "ETH-USD",
+        "name": "Ethereum/USD",
+        "horizon": "24h"
+      }
+    ],
+    "krakenCryptoPairs": [
+      {
+        "symbol": "XBTUSD",
+        "name": "Bitcoin/USD",
+        "horizon": "24h"
+      },
+      {
+        "symbol": "ETHUSD",
+        "name": "Ethereum/USD",
+        "horizon": "24h"
+      }
+    ],
+    "coinPaprikaCryptoAssets": [
+      {
+        "id": "btc-bitcoin",
+        "symbol": "BTC",
+        "name": "Bitcoin",
+        "quoteCurrency": "USD",
+        "horizon": "24h"
+      },
+      {
+        "id": "eth-ethereum",
+        "symbol": "ETH",
+        "name": "Ethereum",
+        "quoteCurrency": "USD",
+        "horizon": "24h"
+      }
+    ],
+    "coinloreCryptoAssets": [
+      {
+        "id": "90",
+        "symbol": "BTC",
+        "name": "Bitcoin",
+        "quoteCurrency": "USD",
+        "horizon": "24h"
+      },
+      {
+        "id": "80",
+        "symbol": "ETH",
+        "name": "Ethereum",
+        "quoteCurrency": "USD",
+        "horizon": "24h"
+      }
+    ],
+    "defiLlamaCryptoCoins": [
+      {
+        "id": "coingecko:bitcoin",
+        "symbol": "BTC",
+        "name": "Bitcoin",
+        "quoteCurrency": "USD",
+        "horizon": "24h"
+      },
+      {
+        "id": "coingecko:ethereum",
+        "symbol": "ETH",
+        "name": "Ethereum",
+        "quoteCurrency": "USD",
+        "horizon": "24h"
+      }
+    ],
+    "cryptoCompareCryptoAssets": [],
+    "coinMarketCapApiKeyEnv": "COINMARKETCAP_API_KEY",
+    "okxCryptoSymbols": [],
+    "kuCoinCryptoSymbols": [],
+    "bybitCryptoSymbols": [],
+    "bitfinexCryptoSymbols": [],
+    "bitstampCryptoSymbols": [],
+    "gateIOCryptoSymbols": [],
+    "mexcCryptoSymbols": [],
+    "coinMarketCapCryptoAssets": [],
+    "binanceFuturesSymbols": [
+      {
+        "symbol": "BTCUSDT",
+        "name": "Bitcoin USD-M perpetual",
+        "category": "",
+        "horizon": "8h"
+      },
+      {
+        "symbol": "ETHUSDT",
+        "name": "Ethereum USD-M perpetual",
+        "category": "",
+        "horizon": "8h"
+      }
+    ],
+    "bybitDerivativesSymbols": [
+      {
+        "symbol": "BTCUSDT",
+        "name": "Bitcoin USDT perpetual",
+        "category": "linear",
+        "horizon": "8h"
+      },
+      {
+        "symbol": "ETHUSDT",
+        "name": "Ethereum USDT perpetual",
+        "category": "linear",
+        "horizon": "8h"
+      }
+    ],
+    "okxDerivativesInstruments": [
+      {
+        "symbol": "BTC-USDT-SWAP",
+        "name": "Bitcoin USDT swap",
+        "category": "SWAP",
+        "horizon": "8h"
+      },
+      {
+        "symbol": "ETH-USDT-SWAP",
+        "name": "Ethereum USDT swap",
+        "category": "SWAP",
+        "horizon": "8h"
+      }
+    ],
+    "defiLlamaStablecoins": [
+      {
+        "id": "1",
+        "symbol": "USDT",
+        "name": "Tether",
+        "chain": "",
+        "horizon": "24h"
+      },
+      {
+        "id": "2",
+        "symbol": "USDC",
+        "name": "USD Coin",
+        "chain": "",
+        "horizon": "24h"
+      }
+    ],
+    "defiLlamaProtocols": [
+      {
+        "slug": "aave",
+        "name": "Aave",
+        "horizon": "24h"
+      },
+      {
+        "slug": "uniswap",
+        "name": "Uniswap",
+        "horizon": "24h"
+      }
+    ],
+    "coinGeckoGlobalWatches": [
+      {
+        "name": "Global crypto market",
+        "quoteCurrency": "usd",
+        "horizon": "24h"
+      }
+    ],
+    "coinGeckoTrendingWatches": [
+      {
+        "name": "CoinGecko trending coins",
+        "quoteCurrency": "usd",
+        "horizon": "24h",
+        "maxItems": 10
+      }
+    ],
+    "dexScreenerBoostWatches": [
+      {
+        "name": "DEX Screener latest boosts",
+        "mode": "latest",
+        "horizon": "24h",
+        "maxItems": 10
+      },
+      {
+        "name": "DEX Screener top boosts",
+        "mode": "top",
+        "horizon": "24h",
+        "maxItems": 10
+      }
+    ],
+    "geckoTerminalPools": [],
+    "alternativeFearGreedWatches": [
+      {
+        "name": "Crypto fear and greed",
+        "horizon": "24h"
+      }
+    ],
+    "hackerNewsQueries": [
+      {
+        "name": "Crypto developer discussion",
+        "query": "bitcoin OR ethereum OR solana",
+        "horizon": "24h",
+        "maxHits": 20
+      }
+    ],
+    "githubActivityRepositories": [
+      {
+        "owner": "bitcoin",
+        "name": "bitcoin",
+        "displayName": "Bitcoin Core",
+        "horizon": "7d"
+      },
+      {
+        "owner": "ethereum",
+        "name": "go-ethereum",
+        "displayName": "Go Ethereum",
+        "horizon": "7d"
+      }
+    ],
+    "etherscanApiKeyEnv": "ETHERSCAN_API_KEY",
+    "binanceDepthSymbols": [
+      {
+        "symbol": "BTCUSDT",
+        "name": "Bitcoin/USDT order book",
+        "horizon": "1h"
+      },
+      {
+        "symbol": "ETHUSDT",
+        "name": "Ethereum/USDT order book",
+        "horizon": "1h"
+      }
+    ],
+    "binanceAggTradeSymbols": [
+      {
+        "symbol": "BTCUSDT",
+        "name": "Bitcoin/USDT aggregate trades",
+        "horizon": "2h"
+      },
+      {
+        "symbol": "ETHUSDT",
+        "name": "Ethereum/USDT aggregate trades",
+        "horizon": "2h"
+      }
+    ],
+    "binanceKlineSymbols": [
+      {
+        "symbol": "BTCUSDT",
+        "name": "Bitcoin/USDT candles",
+        "horizon": "24h"
+      },
+      {
+        "symbol": "ETHUSDT",
+        "name": "Ethereum/USDT candles",
+        "horizon": "24h"
+      }
+    ],
+    "krakenOHLCPairs": [
+      {
+        "symbol": "XBTUSD",
+        "name": "Bitcoin/USD OHLC",
+        "horizon": "24h"
+      },
+      {
+        "symbol": "ETHUSD",
+        "name": "Ethereum/USD OHLC",
+        "horizon": "24h"
+      }
+    ],
+    "okxCandleSymbols": [
+      {
+        "symbol": "BTC-USDT",
+        "name": "Bitcoin/USDT OKX candles",
+        "horizon": "24h"
+      },
+      {
+        "symbol": "ETH-USDT",
+        "name": "Ethereum/USDT OKX candles",
+        "horizon": "24h"
+      }
+    ],
+    "okxTradeSymbols": [
+      {
+        "symbol": "BTC-USDT",
+        "name": "Bitcoin/USDT OKX trades",
+        "horizon": "2h"
+      },
+      {
+        "symbol": "ETH-USDT",
+        "name": "Ethereum/USDT OKX trades",
+        "horizon": "2h"
+      }
+    ],
+    "kuCoinCandleSymbols": [
+      {
+        "symbol": "BTC-USDT",
+        "name": "Bitcoin/USDT KuCoin candles",
+        "horizon": "24h"
+      },
+      {
+        "symbol": "ETH-USDT",
+        "name": "Ethereum/USDT KuCoin candles",
+        "horizon": "24h"
+      }
+    ],
+    "bybitKlineSymbols": [
+      {
+        "symbol": "BTCUSDT",
+        "name": "Bitcoin/USDT Bybit spot klines",
+        "category": "spot",
+        "horizon": "24h"
+      },
+      {
+        "symbol": "ETHUSDT",
+        "name": "Ethereum/USDT Bybit spot klines",
+        "category": "spot",
+        "horizon": "24h"
+      }
+    ],
+    "coinGeckoMarketChartAssets": [
+      {
+        "id": "bitcoin",
+        "symbol": "BTC",
+        "name": "Bitcoin market chart",
+        "quoteCurrency": "usd",
+        "horizon": "24h"
+      },
+      {
+        "id": "ethereum",
+        "symbol": "ETH",
+        "name": "Ethereum market chart",
+        "quoteCurrency": "usd",
+        "horizon": "24h"
+      }
+    ],
+    "mempoolBitcoinWatches": [
+      {
+        "name": "Bitcoin fee pressure",
+        "horizon": "6h"
+      }
+    ],
+    "etherscanGasWatches": [
+      {
+        "name": "Ethereum gas pressure",
+        "chainID": "1",
+        "horizon": "6h"
+      }
+    ],
+    "structuredFeedPreviewHistoryFile": "/home/manax_agent/htdocs/agent.manax.pro/runtime/logs/forecasting-structured-preview-history.json",
+    "maxStructuredFeedPreviewHistory": 200,
+    "entityLinking": {
+      "enabled": true,
+      "evaluationFile": "/home/manax_agent/htdocs/agent.manax.pro/runtime/logs/forecasting-entity-linking-evaluation.json",
+      "falseMergeBudget": 0.02,
+      "minScore": 0.82
+    }
+  },
+  "pwa": {
+    "enabled": true,
+    "appName": "MANAX Agent",
+    "shortName": "MANAX",
+    "themeColor": "#111827",
+    "backgroundColor": "#0b1120"
+  },
+  "modelProvider": {
+    "provider": "openrouter",
+    "defaultModel": "openrouter/auto",
+    "baseUrl": "https://openrouter.ai/api/v1",
+    "apiKeyEnv": "OPENROUTER_API_KEY",
+    "apiKeysFileEnv": "OPENROUTER_API_KEY_FILE",
+    "localGatewayEnabled": false,
+    "localGatewayPathPrefix": "/manax/llm/openai/",
+    "gatewayMaxRequestBytes": 4194304,
+    "gatewayMaxAttempts": 3,
+    "gatewayRetryBackoffMillis": 250,
+    "gatewayMaxRetryAfterMillis": 10000
+  },
+  "gbrain": {
+    "enabled": true,
+    "httpEnabled": true,
+    "host": "127.0.0.1",
+    "port": 8788,
+    "installCommand": "export PATH=\"$HOME/.bun/bin:$PATH\"; bun install -g github:garrytan/gbrain",
+    "initCommand": "export PATH=\"$HOME/.bun/bin:$PATH\"; gbrain init --pglite || true",
+    "skillpackCommand": "export PATH=\"$HOME/.bun/bin:$PATH\"; gbrain skillpack install || true",
+    "serveCommand": "export PATH=\"$HOME/.bun/bin:$PATH\"; gbrain serve --http --host 127.0.0.1 --port 8788"
+  },
+  "repositories": {
+    "hermesAgentUrl": "https://github.com/NousResearch/hermes-agent.git",
+    "hermesWebUIUrl": "https://github.com/nesquena/hermes-webui.git",
+    "gbrainUrl": "https://github.com/garrytan/gbrain.git"
+  },
+  "aptPackages": [
+    "ca-certificates",
+    "curl",
+    "coreutils",
+    "git",
+    "python3",
+    "python3-venv",
+    "python3-pip",
+    "build-essential",
+    "pkg-config",
+    "unzip",
+    "tar",
+    "nodejs",
+    "npm",
+    "sudo"
+  ],
+  "personalMemory": {
+    "enabled": true,
+    "workspaceFile": "/home/manax_agent/htdocs/agent.manax.pro/runtime/logs/people-memory.json",
+    "maxRecords": 5000,
+    "autoExtractFromConversations": true,
+    "minExtractionConfidence": 0.45
+  },
+  "knowledgeGraph": {
+    "enabled": true,
+    "graphFile": "/home/manax_agent/htdocs/agent.manax.pro/runtime/logs/knowledge-graph.json",
+    "maxNodes": 20000,
+    "maxEdges": 100000,
+    "autoBuildFromPeople": true,
+    "engine": "embedded_json",
+    "kuzuDatabasePath": "/home/manax_agent/htdocs/agent.manax.pro/runtime/logs/knowledge-graph.kuzu",
+    "kuzuExecutable": "kuzu",
+    "kuzuArguments": [],
+    "kuzuCypherSnapshotFile": "/home/manax_agent/htdocs/agent.manax.pro/runtime/logs/knowledge-graph.kuzu.cypher",
+    "kuzuSyncOnRebuild": false,
+    "kuzuAutoInstall": true,
+    "kuzuInstallDir": "/home/manax_agent/htdocs/agent.manax.pro/runtime/logs/tools/kuzu",
+    "kuzuManagedVersion": "v0.11.3",
+    "kuzuDownloadBaseUrl": "",
+    "kuzuExpectedSha256": "",
+    "kuzuChecksumManifestUrl": "",
+    "kuzuRequireChecksum": false,
+    "kuzuSignatureUrl": "",
+    "kuzuSignatureVerifier": [],
+    "kuzuRequireSignature": false,
+    "kuzuBootstrapMode": "auto",
+    "kuzuCsvSnapshotDir": "/home/manax_agent/htdocs/agent.manax.pro/runtime/logs/knowledge-graph.kuzu.csv",
+    "kuzuCsvThreshold": 1000
+  }
+}

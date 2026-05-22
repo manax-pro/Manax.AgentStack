@@ -1,0 +1,25 @@
+name: Entity linking regression
+
+on:
+  push:
+    paths:
+      - 'internal/people/**'
+      - '.github/workflows/entity-linking-regression.yml'
+  pull_request:
+    paths:
+      - 'internal/people/**'
+      - '.github/workflows/entity-linking-regression.yml'
+  workflow_dispatch:
+
+jobs:
+  entity-linking-gate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Go
+        uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - name: Run entity-linking fixture gate
+        run: go test ./internal/people -run TestLayer39EntityLinkingSeedFixtureGate -count=1

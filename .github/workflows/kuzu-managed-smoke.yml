@@ -1,0 +1,24 @@
+name: Kuzu managed CLI smoke
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 3 * * 1'
+
+jobs:
+  managed-kuzu-smoke:
+    name: Managed Kuzu download and COPY smoke
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      MANAX_KUZU_MANAGED_SMOKE: "1"
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Go
+        uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+          cache: true
+      - name: Run managed Kuzu smoke test
+        run: go test ./internal/knowledgegraph -run TestLayer44ManagedKuzuSmokeWithRealDownloadWhenEnabled -count=1 -timeout 10m

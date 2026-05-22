@@ -1,0 +1,26 @@
+{
+  "threshold": 0.70,
+  "false_merge_budget": 0.02,
+  "gate": {
+    "min_precision": 1.0,
+    "min_recall": 1.0,
+    "min_f1": 1.0,
+    "max_false_merge_rate": 0.02,
+    "max_false_positives": 0,
+    "min_total": 12
+  },
+  "cases": [
+    {"id":"ru_person_same_email","same_entity":true,"left":{"entity_kind":"person","display_name":"Иван Петров","contacts":[{"kind":"email","value":"ivan.petrov@example.test"}]},"right":{"entity_kind":"person","display_name":"Иван Петров","contacts":[{"kind":"email","value":"ivan.petrov@example.test"}]}},
+    {"id":"en_person_same_social","same_entity":true,"left":{"entity_kind":"person","display_name":"Alice Morgan","social_accounts":[{"provider":"linkedin","handle":"alice-morgan"}]},"right":{"entity_kind":"person","display_name":"Alice Morgan","social_accounts":[{"provider":"linkedin","handle":"alice-morgan"}]}},
+    {"id":"ro_person_same_email","same_entity":true,"left":{"entity_kind":"person","display_name":"Maria Popescu","contacts":[{"kind":"email","value":"maria.popescu@example.test"}]},"right":{"entity_kind":"person","display_name":"Maria Popescu","contacts":[{"kind":"email","value":"maria.popescu@example.test"}]}},
+    {"id":"uk_person_same_social","same_entity":true,"left":{"entity_kind":"person","display_name":"Олена Коваль","social_accounts":[{"provider":"telegram","handle":"olena_koval"}]},"right":{"entity_kind":"person","display_name":"Олена Коваль","social_accounts":[{"provider":"telegram","handle":"olena_koval"}]}},
+    {"id":"company_same_domain","same_entity":true,"left":{"entity_kind":"company","display_name":"Northstar Labs","social_accounts":[{"provider":"website","handle":"northstar.example.test","url":"https://northstar.example.test"}]},"right":{"entity_kind":"company","display_name":"Northstar Labs","social_accounts":[{"provider":"website","handle":"northstar.example.test","url":"https://northstar.example.test"}]}},
+    {"id":"government_same_mailbox","same_entity":true,"left":{"entity_kind":"government","display_name":"City Transport Authority","contacts":[{"kind":"email","value":"info@transport.example.test"}]},"right":{"entity_kind":"government","display_name":"City Transport Authority","contacts":[{"kind":"email","value":"info@transport.example.test"}]}},
+    {"id":"ru_different_people_same_org","same_entity":false,"left":{"entity_kind":"person","display_name":"Иван Петров","organization":"Example Bank","relationship_to_user":"colleague"},"right":{"entity_kind":"person","display_name":"Пётр Иванов","organization":"Example Bank","relationship_to_user":"colleague"}},
+    {"id":"en_different_people_same_relation","same_entity":false,"left":{"entity_kind":"person","display_name":"Alice Morgan","relationship_to_user":"friend"},"right":{"entity_kind":"person","display_name":"Alice Johnson","relationship_to_user":"friend"}},
+    {"id":"company_same_market_different_name","same_entity":false,"left":{"entity_kind":"company","display_name":"Northstar Labs","legal_profile":{"jurisdiction":"EU","market_orientation":["AI tools"]}},"right":{"entity_kind":"company","display_name":"Northern Star Capital","legal_profile":{"jurisdiction":"EU","market_orientation":["AI tools"]}}},
+    {"id":"community_name_overlap","same_entity":false,"left":{"entity_kind":"community","display_name":"Paris Photo Club"},"right":{"entity_kind":"community","display_name":"Paris Cycling Club"}},
+    {"id":"institution_same_city","same_entity":false,"left":{"entity_kind":"institution","display_name":"National Museum of History","legal_profile":{"jurisdiction":"MD"}},"right":{"entity_kind":"institution","display_name":"National Library","legal_profile":{"jurisdiction":"MD"}}},
+    {"id":"mixed_kind_same_name_rejected","same_entity":false,"left":{"entity_kind":"person","display_name":"Aurora"},"right":{"entity_kind":"company","display_name":"Aurora"}}
+  ]
+}

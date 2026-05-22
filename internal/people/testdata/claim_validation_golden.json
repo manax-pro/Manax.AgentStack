@@ -1,0 +1,24 @@
+{
+  "cases": [
+    {
+      "name": "birthday_bad_date_blocks",
+      "record_id": "alice",
+      "claim": {"domain":"identity","field":"birthday","value":"bad-date","sensitivity":"personal"},
+      "expect_blocking": true,
+      "expect_code": "invalid_birthday"
+    },
+    {
+      "name": "email_bad_value_blocks",
+      "record_id": "alice",
+      "claim": {"domain":"communication","field":"email","value":"bad@","sensitivity":"contact"},
+      "expect_blocking": true,
+      "expect_code": "invalid_email"
+    },
+    {
+      "name": "skill_value_is_valid",
+      "record_id": "alice",
+      "claim": {"domain":"capability","field":"skill","value":"Go","sensitivity":"normal"},
+      "expect_blocking": false
+    }
+  ]
+}

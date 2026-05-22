@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "baseline_id": "protected-baseline-id",
+  "reason": "Accepted drift reviewed during a controlled KG migration.",
+  "accepted_drifts": [
+    {
+      "task_id": "source-fact-task-id",
+      "outcome": "missing_task",
+      "row_hash": "optional-row-hash",
+      "field": "optional-field",
+      "reason": "The task was intentionally retired after manual evidence review."
+    }
+  ]
+}
